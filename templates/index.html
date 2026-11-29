@@ -1,129 +1,94 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Candy - Personal AI Assistant</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="theme-color" content="#fff8f3">
+    <title>Candy — Your personal AI companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-
 <body>
-
     <div class="app-layout">
-
-        <!-- LEFT SIDEBAR -->
+        <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
+        <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
+        <span class="sparkle sparkle-three" aria-hidden="true">✦</span>
         <aside class="sidebar">
-
             <div class="sidebar-header">
-                <div class="avatar">🍬</div>
-                <h2>Candy</h2>
+                <div class="brand-mark" aria-hidden="true">
+                    <svg class="peach-mascot" viewBox="0 0 64 64" role="img">
+                        <path d="M32 17c-2-8 2-12 9-14-1 7-4 11-9 14Z" fill="#78946a"/>
+                        <path d="M33 17c2-7 7-9 14-8-4 6-9 9-14 8Z" fill="#9eb77c"/>
+                        <path d="M32 17c-10-9-23-2-24 15-1 16 9 27 23 27s25-11 24-27C54 15 41 8 32 17Z" fill="#ffae92"/>
+                        <path d="M32 18c-8-7-17-2-19 11-2 11 3 21 10 25-4-12-1-27 9-36Z" fill="#ffc2a8" opacity=".8"/>
+                        <ellipse cx="24" cy="34" rx="2" ry="2.7" fill="#704841"/>
+                        <ellipse cx="40" cy="34" rx="2" ry="2.7" fill="#704841"/>
+                        <path d="M28 41c2.5 2.5 5.5 2.5 8 0" fill="none" stroke="#a65e59" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="19" cy="39" r="3" fill="#f17d75" opacity=".48"/>
+                        <circle cx="45" cy="39" r="3" fill="#f17d75" opacity=".48"/>
+                    </svg>
+                </div>
+                <div class="brand-copy"><h2>Candy</h2><span>your little ray of sunshine</span></div>
             </div>
 
             <div class="sidebar-menu">
-
-                <button type="button" id="newChatButton">
-                    + New Chat
-                </button>
-
-                <h3 class="history-heading">Recent Chats</h3>
-
-                <div id="chatHistoryList" class="chat-history-list">
-                    Loading chats...
-                </div>
-
-                <button type="button" id="manageMemoriesButton">
-                    🧠 Manage Memories
-                </button>
-
+                <button type="button" id="newChatButton" class="new-chat-button"><span aria-hidden="true">＋</span> New chat</button>
+                <h3 class="history-heading"><span>Recent chats</span><span class="history-sparkle" aria-hidden="true">✦</span></h3>
+                <div id="chatHistoryList" class="chat-history-list">Loading chats...</div>
+                <button type="button" id="manageMemoriesButton" class="memories-button"><span aria-hidden="true">♡</span> Saved memories</button>
             </div>
 
-            <!-- MEMORIES PANEL -->
-            <div id="memoriesPanel" class="memories-panel"
-                 style="display: none;">
-
-                <h3>Candy's Memories</h3>
-
-                <div id="memoriesList">
-                    Loading memories...
-                </div>
-
-                <button type="button" id="clearAllMemoriesButton">
-                    🗑️ Clear All Memories
-                </button>
-
+            <div id="memoriesPanel" class="memories-panel" style="display: none;">
+                <h3>Candy remembers</h3>
+                <div id="memoriesList">Loading memories...</div>
+                <button type="button" id="clearAllMemoriesButton"><span aria-hidden="true">⌫</span> Clear all memories</button>
             </div>
 
             <div class="sidebar-footer">
-                Your personal AI companion 🍬
+                <div class="footer-peach" aria-hidden="true">🍑</div>
+                <div><strong>A little sweetness,</strong><br>whenever you need it.</div>
             </div>
-
         </aside>
 
-        <!-- MAIN CHAT AREA -->
-        <div class="chat-container">
-
+        <section class="chat-container" aria-label="Candy chat">
             <header class="chat-header">
-
-                <div>
-                    <h2>My AI Assistant</h2>
-                    <p><span class="status-dot"></span> Online</p>
+                <div class="header-mascot" aria-hidden="true">
+                    <svg class="peach-mascot" viewBox="0 0 64 64">
+                        <path d="M32 17c-2-8 2-12 9-14-1 7-4 11-9 14Z" fill="#78946a"/>
+                        <path d="M33 17c2-7 7-9 14-8-4 6-9 9-14 8Z" fill="#9eb77c"/>
+                        <path d="M32 17c-10-9-23-2-24 15-1 16 9 27 23 27s25-11 24-27C54 15 41 8 32 17Z" fill="#ffae92"/>
+                        <path d="M32 18c-8-7-17-2-19 11-2 11 3 21 10 25-4-12-1-27 9-36Z" fill="#ffc2a8" opacity=".8"/>
+                        <ellipse cx="24" cy="34" rx="2" ry="2.7" fill="#704841"/><ellipse cx="40" cy="34" rx="2" ry="2.7" fill="#704841"/>
+                        <path d="M28 41c2.5 2.5 5.5 2.5 8 0" fill="none" stroke="#a65e59" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="19" cy="39" r="3" fill="#f17d75" opacity=".48"/><circle cx="45" cy="39" r="3" fill="#f17d75" opacity=".48"/>
+                    </svg>
                 </div>
-
+                <div class="header-title"><div class="eyebrow">YOUR FRIENDLY AI COMPANION</div><h1>Candy <span class="wave">✦</span></h1></div>
+                <div class="online-pill"><span class="status-dot"></span> Here for you</div>
             </header>
 
-            <main class="chat-messages" id="chatMessages">
-
-                <div class="message bot-message">
-                    <div class="message-content">
-                        Hi there! I'm Candy 🍬
-
-                        I'm your personal AI assistant. I'm here to help
-                        you learn, solve problems, write code, organize
-                        your ideas, and make everyday tasks easier.
-
-                        What would you like to do today?
-                    </div>
+            <main class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Conversation">
+                <div class="message bot">
+                    <div class="message-avatar" aria-hidden="true">🍑</div>
+                    <div class="message-content">Hi there, sunshine! I’m Candy 🍑<br><br>I’m your personal AI companion. I can help you learn, solve problems, write code, organize your ideas, and make everyday tasks a little easier.<br><br><span class="welcome-note">What’s on your mind today? <span aria-hidden="true">✦</span></span></div>
                 </div>
-
             </main>
 
             <form class="chat-input-area" id="chatForm">
-
-                <input
-                    type="text"
-                    id="userInput"
-                    placeholder="Ask me anything..."
-                    autocomplete="off"
-                    required
-                >
-
-                <button type="submit" id="sendButton">
-                    Send
-                </button>
-
-                <button type="button" id="clearChatButton"
-                        class="clear-chat-btn">
-                    🗑️ Clear Chat
-                </button>
-
+                <div class="composer">
+                    <input type="text" id="userInput" placeholder="Write a message to Candy…" autocomplete="off" required aria-label="Message Candy">
+                    <button type="submit" id="sendButton" aria-label="Send message"><span>Send</span><span class="send-icon" aria-hidden="true">↗</span></button>
+                </div>
+                <div class="composer-bottom"><span><span class="composer-sparkle">✦</span> A cozy little space, just for you</span><button type="button" id="clearChatButton" class="clear-chat-btn"><span aria-hidden="true">↻</span> New conversation</button></div>
             </form>
-
-            <footer>
-                Powered by Gemini AI
-            </footer>
-
-        </div>
-
+            <footer>Made with a little peachy magic <span aria-hidden="true">♡</span></footer>
+        </section>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-
 </body>
 </html>
