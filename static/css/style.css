@@ -278,3 +278,34 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+@media (max-width: 620px) {
+    .app-layout { flex-direction: column; }
+    .sidebar { display: block; flex: 0 0 auto; width: 100%; padding: 10px 13px 9px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .sidebar-header { gap: 8px; padding: 0 2px 8px; }
+    .brand-mark { width: 33px; height: 33px; border-radius: 11px; }
+    .brand-mark .peach-mascot { width: 29px; height: 29px; }
+    .brand-copy { display: block; }
+    .brand-copy h2 { font-size: 15px; }
+    .brand-copy span { margin-top: 1px; font-size: 9px; }
+    .sidebar-menu { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .sidebar-menu button:not(.new-chat-button) { display: block; }
+    .sidebar-menu button { min-height: 34px; padding: 0 9px; border-radius: 10px; font-size: 10px; }
+    .sidebar-menu button span { width: 18px; font-size: 13px; }
+    .sidebar-menu .new-chat-button { display: block; width: 100%; min-height: 34px; padding: 0 9px; overflow: visible; color: white; font-size: 10px; text-align: left; }
+    .sidebar-menu .new-chat-button span { width: 18px; font-size: 16px; }
+    .history-heading { display: flex; margin: 10px 3px 4px; font-size: 8px; }
+    .chat-history-list { display: flex; flex-flow: row nowrap; max-height: 35px; overflow-x: auto; overflow-y: hidden; }
+    .chat-history-item { min-width: 130px; min-height: 30px; padding: 2px 4px 2px 8px; border: 1px solid #f3e4dc; background: rgba(255,255,255,.65); }
+    .chat-history-item span { font-size: 10px; }
+    .chat-history-item .delete-chat-button { width: 23px !important; min-width: 23px; max-width: 23px; height: 23px; flex-basis: 23px; }
+    .chat-history-empty { min-width: max-content; padding: 5px 4px; font-size: 10px; }
+    .sidebar-menu .memories-button { margin-top: 0; border: 1px solid #f0dfd7; background: rgba(255,255,255,.55); }
+    .sidebar-footer { display: none; }
+    .memories-panel { display: block; max-height: 24vh; margin-top: 8px; padding: 9px; }
+    .memories-panel[style*="display: none"] { display: none !important; }
+    .memories-panel h3 { margin-bottom: 6px; font-size: 12px; }
+    .memory-item { flex-direction: row; align-items: center; justify-content: space-between; gap: 5px; padding: 7px; font-size: 10px; }
+    .memory-item button { flex: 0 0 auto; }
+    .chat-header { min-height: 67px; }
+    .chat-messages { min-height: 0; }
+}
