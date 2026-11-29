@@ -110,7 +110,7 @@ clearChatButton.addEventListener("click", async function () {
 
             chatMessages.innerHTML = "";
 
-            addMessage("Hi! I'm Candy 🍬 How can I help you today?", "bot");
+            addMessage("Hi! I'm Elora  🍬 How can I help you today?", "bot");
 
         } else {
             alert("Unable to clear chat. Please try again.");
@@ -155,7 +155,7 @@ async function loadMemories() {
 
         if (data.memories.length === 0) {
             memoriesList.innerHTML =
-                '<p class="memory-empty">Candy has no saved memories yet.</p>';
+                '<p class="memory-empty">Elora  has no saved memories yet.</p>';
             return;
         }
 
@@ -265,7 +265,7 @@ newChatButton.addEventListener("click", async function () {
             chatMessages.innerHTML = "";
 
             addMessage(
-                "Hi there! I'm Candy 🍬 I'm your personal AI assistant. What would you like to do today?",
+                "Hi there! I'm Elora  🍬 I'm your personal AI assistant. What would you like to do today?",
                 "bot"
             );
 
@@ -355,7 +355,7 @@ async function deleteChat(sessionId) {
                 chatMessages.innerHTML = "";
 
                 addMessage(
-                    "Hi there! I'm Candy 🍬 What would you like to do today?",
+                    "Hi there! I'm Elora  🍬 What would you like to do today?",
                     "bot"
                 );
             }
