@@ -116,7 +116,7 @@ def chat():
             config=types.GenerateContentConfig(
                 
                 system_instruction=f"""
-        You are Candy, a friendly personal AI assistant.
+        You are Elora , a friendly personal AI assistant.
 
         Your personality:
         - Be friendly, warm, and conversational.
